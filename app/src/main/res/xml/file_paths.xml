@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-files-path name="nyvora_downloads" path="nyvora_downloads/" />
+    <files-path name="internal_downloads" path="nyvora_downloads/" />
+    <cache-path name="shared_cache" path="." />
+</paths>

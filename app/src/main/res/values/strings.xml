@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NYVORA</string>
+    <string name="app_tagline">Your Autonomous Personal AI Agent</string>
+    <string name="accessibility_service_description">Allows NYVORA to read permitted screen elements and perform user-approved taps, scrolling, typing, and navigation across apps on your behalf. Sensitive fields (passwords, PINs, banking screens) are automatically skipped.</string>
+    <string name="accessibility_service_label">NYVORA UI Automation</string>
+    <string name="voice_interaction_service_label">NYVORA Assistant</string>
+    <string name="notification_channel_agent_name">NYVORA Active Assistant</string>
+    <string name="notification_channel_agent_desc">Ongoing status for NYVORA voice sessions, autonomous tasks, and floating bubble.</string>
+    <string name="notification_channel_projection_name">NYVORA Screen Observation</string>
+    <string name="notification_channel_projection_desc">Active notification whenever NYVORA is observing your screen via MediaProjection.</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_open_nyvora">Open NYVORA</string>
+</resources>

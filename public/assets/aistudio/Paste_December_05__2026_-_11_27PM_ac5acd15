@@ -1,0 +1,1057 @@
+# MASTER PROJECT: NYVORA
+## A Premium, Autonomous, Human-Like Personal AI Agent for Android
+
+Act as a principal Android software architect, autonomous AI agent engineer, Kotlin developer, accessibility specialist, real-time voice engineer, and senior UI/UX designer.
+
+Build a complete, functional, installable native Android application named NYVORA.
+
+This is a private personal application for one user's Xiaomi 13 Lite smartphone. It is not intended for Play Store publication or public distribution.
+
+IMPORTANT: Do not build a simple voice-command application. Do not build a chatbot with a predefined list of commands. Build a general-purpose, context-aware, autonomous Android AI agent capable of understanding natural language, observing permitted screen content, planning tasks, using applications, performing actions, and verifying results.
+
+The application must be a genuine Android application, not a website, WebView, or React Native web wrapper.
+
+==================================================
+1. APPLICATION IDENTITY
+==================================================
+
+Application name: NYVORA
+
+Package name: com.arman.nyvora
+
+Platform: Native Android
+
+Primary target device: Xiaomi 13 Lite (ziyi), Android 15 / HyperOS.
+
+Development technology:
+- Kotlin
+- Jetpack Compose
+- Material 3
+- Android SDK
+- Kotlin Coroutines and Flow
+- Room
+- DataStore
+- Firebase AI Logic
+- Firebase App Check
+
+Use currently supported stable SDKs and dependency versions. Verify official documentation before using an API. Do not invent classes, methods, package names, or dependency versions.
+
+Keep the application modular, maintainable and testable.
+
+==================================================
+2. MAIN PRODUCT VISION
+==================================================
+
+NYVORA must behave like an intelligent personal mobile assistant that understands what the user wants, rather than simply matching spoken phrases to predefined commands.
+
+The user must be able to communicate naturally using:
+- Urdu
+- Roman Urdu
+- Hindi
+- English
+- Mixed-language sentences
+- Informal conversation
+- Different sentence structures
+- Contextual references
+- Natural follow-up instructions
+
+Examples of equivalent requests:
+
+"Open YouTube."
+
+"YouTube khol do."
+
+"Yaar YouTube chala do."
+
+"Mujhe YouTube dekhna hai."
+
+"Can you open YouTube?"
+
+All these must be understood as the same intended action.
+
+The AI must understand the intended goal, not copy the user's entire sentence into an application's search field.
+
+Do not implement a large collection of hardcoded sentence-to-action mappings.
+
+Use semantic intent understanding, conversation context, current-screen observation, and an autonomous task planner.
+
+==================================================
+3. AUTONOMOUS AI BRAIN
+==================================================
+
+Implement a real AI reasoning and orchestration layer.
+
+Core responsibilities:
+
+- Understand the user's intended outcome.
+- Identify relevant applications and system capabilities.
+- Determine the next appropriate action.
+- Break complicated requests into smaller tasks.
+- Maintain task state.
+- Observe application screens.
+- Select suitable UI controls.
+- Execute actions through validated tools.
+- Verify action results.
+- Recover from UI changes.
+- Ask a focused clarification when necessary.
+- Report honest results.
+
+Implement the following execution cycle:
+
+OBSERVE
+  ↓
+UNDERSTAND
+  ↓
+PLAN
+  ↓
+SELECT TOOL
+  ↓
+EXECUTE
+  ↓
+OBSERVE AGAIN
+  ↓
+VERIFY
+  ↓
+COMPLETE OR RECOVER
+
+The process must be iterative, not a single predetermined sequence.
+
+Do not repeat failed actions indefinitely.
+
+Include:
+- Maximum task-step limits.
+- Action timeouts.
+- Cancellation.
+- Duplicate-action prevention.
+- Retry limits.
+- Recovery strategies.
+- User interruption.
+- Task progress updates.
+
+Every action must use a typed, validated tool schema.
+
+Never execute arbitrary code, arbitrary shell commands, or unrestricted AI-generated instructions.
+
+==================================================
+4. UNIVERSAL APPLICATION INTERACTION ENGINE
+==================================================
+
+This is one of the most important modules.
+
+Build a general-purpose Android UI interaction engine that can work with different installed applications.
+
+It must support, where Android and the target app allow:
+
+- Discovering installed applications.
+- Opening applications.
+- Navigating application screens.
+- Pressing buttons.
+- Selecting menu items.
+- Entering text.
+- Editing text.
+- Searching.
+- Scrolling vertically and horizontally.
+- Swiping.
+- Long pressing.
+- Opening menus and dialogs.
+- Selecting tabs.
+- Navigating Back and Home.
+- Reading accessible screen content.
+- Recognizing UI changes.
+- Waiting for content to load.
+- Checking whether an action succeeded.
+
+Use this implementation priority:
+
+1. Official application APIs and intents when available.
+2. Android Accessibility Service and accessible UI nodes.
+3. Accessibility gestures for supported interactions.
+4. User-authorized screen capture and visual UI understanding.
+5. Ask the user to perform an action manually when the screen is inaccessible.
+
+The engine must be application-independent.
+
+Do not require the user to manually create a separate command for every installed application.
+
+Create specialized application adapters when they provide more reliable functionality, but always maintain a general-purpose interaction fallback.
+
+==================================================
+5. SEMANTIC TASK EXECUTION
+==================================================
+
+The AI must understand goals, entities, actions, and context separately.
+
+Example:
+
+User:
+"Open YouTube, find a Dr Israr Ahmed video and play it."
+
+Correct internal task:
+
+Goal: Play a relevant video about Dr Israr Ahmed.
+
+Step 1: Identify the YouTube application.
+
+Step 2: Launch YouTube.
+
+Step 3: Observe and verify that YouTube has opened.
+
+Step 4: Identify the actual YouTube search field.
+
+Step 5: Enter the search query "Dr Israr Ahmed".
+
+IMPORTANT:
+Do NOT enter the complete user instruction such as "Open YouTube and find a Dr Israr video and play it" into the search box.
+
+Step 6: Execute the search.
+
+Step 7: Observe the actual results.
+
+Step 8: Identify relevant video results.
+
+Step 9: Select the most relevant result.
+
+Step 10: Open the video.
+
+Step 11: Verify that playback has started.
+
+Step 12: Report the result naturally.
+
+If multiple results are equally relevant and the request does not specify a topic, ask a short clarification or use the most clearly matching result.
+
+The same semantic execution architecture must work for other applications and tasks.
+
+Do not hardcode this YouTube example as the only working workflow.
+
+==================================================
+6. UNIVERSAL APP CAPABILITY
+==================================================
+
+NYVORA should dynamically understand the available functionality of different installed applications.
+
+Build support for:
+
+- YouTube
+- WhatsApp
+- Telegram
+- Chrome
+- Google Search
+- Google Maps
+- Play Store
+- Gallery
+- Camera
+- File Manager
+- Download Managers
+- Music applications
+- Video applications
+- Social media applications
+- Other user-installed applications
+
+For each application, detect which capabilities are available.
+
+Examples of general capabilities:
+
+Search, open, view, select, navigate, play, pause, stop, type, edit, submit, download, upload, share, scroll, save, delete and manage.
+
+Do not claim that every application exposes every feature.
+
+When a particular application blocks automated interaction or exposes inaccessible UI, report the limitation accurately and provide the best supported alternative.
+
+==================================================
+7. APPLICATION OPEN AND CLOSE CONTROL
+==================================================
+
+Implement:
+
+- Open an application by its actual installed package.
+- Search the installed application list.
+- Resolve ambiguous application names.
+- Open the appropriate application.
+- Verify launch success.
+- Navigate Back.
+- Return to Home.
+- Dismiss an application's task from Recent Apps where supported and authorized.
+- Maintain application context during a task.
+
+A close command should perform the closest supported exit action.
+
+Do not falsely claim that an application has been force-stopped. Android 14 and later restrict third-party applications from force-stopping other applications through ordinary process-management APIs.
+
+==================================================
+8. REAL APP MESSAGING AND TEXT INPUT
+==================================================
+
+Build a reusable text-entry and messaging workflow.
+
+Capabilities:
+
+- Find the requested application.
+- Open the correct contact or conversation.
+- Verify the intended recipient.
+- Enter the exact user-provided text.
+- Detect typing failures.
+- Avoid sending duplicate messages.
+- Verify the message appears in the conversation after sending.
+
+For example:
+
+"Open WhatsApp, send this message to [contact]: Hello, how are you?"
+
+The AI should:
+1. Open WhatsApp.
+2. Find the exact contact.
+3. Open the conversation.
+4. Prepare the requested message.
+5. Verify the recipient and content.
+6. Send only when the user's explicit instruction and target are unambiguous.
+7. Verify the resulting message state.
+
+If the contact is ambiguous, request clarification.
+
+For financial transactions, purchases, public posts, destructive actions, or other high-impact actions, require a separate confirmation.
+
+==================================================
+9. FLOATING ASSISTANT BUBBLE
+==================================================
+
+Build a movable floating assistant interface similar in interaction style to a system-level assistant bubble.
+
+It must:
+
+- Stay available over supported applications.
+- Display a compact circular female avatar.
+- Support drag and reposition.
+- Expand into a small assistant panel.
+- Open voice interaction.
+- Open text conversation.
+- Display active task progress.
+- Allow stopping a running task.
+- Allow minimizing and dismissing the overlay.
+- Provide access to the full NYVORA application.
+
+Use Android overlay APIs.
+
+Provide an explanation screen and request the required special overlay permission using the official Android settings flow.
+
+Check permission status before displaying the bubble.
+
+The user must be able to disable the bubble at any time.
+
+Do not pretend that an ordinary overlay has unrestricted system-level privileges.
+
+==================================================
+10. BACKGROUND OPERATION
+==================================================
+
+NYVORA must remain usable while the user is working inside another application.
+
+Implement appropriate foreground services for user-initiated ongoing operations.
+
+Provide:
+
+- Persistent, truthful service notification.
+- Start and stop actions.
+- Current task information.
+- Voice session state.
+- Screen-observation session state.
+- Error notifications.
+- Battery-efficient operation.
+- Graceful service shutdown.
+- Recovery from process termination where permitted.
+
+Declare the correct Android foreground service types and permissions.
+
+Respect Android background-start restrictions and microphone while-in-use restrictions.
+
+Start microphone sessions from a visible activity or another explicitly permitted user interaction.
+
+Do not secretly listen to the microphone.
+
+Do not promise unrestricted always-on listening.
+
+Optionally implement default digital assistant integration through the appropriate Android VoiceInteractionService architecture if supported and approved by the OS.
+
+Provide a floating-bubble, notification, and quick-settings activation fallback.
+
+==================================================
+11. SCREEN OBSERVATION AND SCREEN SHARING
+==================================================
+
+Implement two complementary mechanisms.
+
+A. Accessibility observation:
+
+- Monitor available accessibility window events.
+- Read permitted accessible UI information.
+- Identify active application and available UI controls.
+- Observe focus and navigation changes.
+- Detect when the user changes the screen.
+
+B. MediaProjection screen observation:
+
+- Implement an explicit Start Screen Sharing button.
+- Request the system's screen-capture consent.
+- Start an appropriate foreground service.
+- Capture permitted screen content.
+- Make snapshots available to the AI agent.
+- Support user-controlled pause and stop.
+- Handle rotation and resolution changes.
+- Handle MediaProjection onStop.
+- Release all capture resources.
+
+Android 14+ requires consent for each new capture session.
+
+Display clear recording/screen-sharing state and never hide the operating system's screen-sharing indicators.
+
+Respect secure screens, FLAG_SECURE, banking screens, password fields, authentication screens, and restricted application content.
+
+Do not silently capture the screen.
+
+Never claim to continuously see the screen if no valid observation session is running.
+
+==================================================
+12. FEMALE AI VOICE — HIGHEST PRIORITY
+==================================================
+
+NYVORA must use a female voice only.
+
+Do not provide a male voice selection.
+
+Use the current supported Gemini Live audio capability with Firebase AI Logic when available.
+
+Verify the current official SDK, API, and model names before implementation.
+
+Use a female voice as the default.
+
+Preferred female voice options to test:
+
+- Sulafat
+- Aoede
+- Kore
+- Zephyr
+- Achernar
+- Autonoe
+- Callirrhoe
+- Despina
+- Erinome
+- Gacrux
+- Laomedeia
+- Leda
+- Pulcherrima
+- Vindemiatrix
+
+Use Sulafat as the default starting voice.
+
+Provide:
+
+- Natural conversational speech.
+- Urdu pronunciation.
+- Multilingual voice input.
+- Automatic language detection.
+- Natural response timing.
+- Voice interruption.
+- Voice activity detection.
+- Speaking and listening indicators.
+- Adjustable speech speed where supported.
+- Audio playback controls.
+- Voice preview.
+
+Do not silently switch to a male voice.
+
+If the selected female voice is unavailable, use another verified female voice or provide text output instead.
+
+Use Android SpeechRecognizer as an input fallback.
+
+Use a verified female TextToSpeech voice or supported Gemini TTS as a speech fallback.
+
+Never claim that a fallback voice is a Gemini Live voice.
+
+Maintain one properly managed audio session where possible.
+
+Implement:
+- Audio resource management.
+- Microphone error handling.
+- Session reconnection.
+- Network interruption handling.
+- Audio focus management.
+- Echo and feedback prevention.
+- Interruption and cancellation.
+
+==================================================
+13. HUMAN-LIKE FEMALE AI AVATAR
+==================================================
+
+Create an original, attractive, friendly, professionally designed animated female AI avatar.
+
+Visual direction:
+
+- Friendly 3D animated character.
+- Long dark hair.
+- Elegant blue-and-white clothing.
+- Soft blue and white background.
+- Natural facial expressions.
+- Professional appearance.
+- Consistent visual identity.
+
+The character should appear on the home screen and expanded voice screen.
+
+Implement:
+
+- Idle animation.
+- Listening animation.
+- Speaking animation.
+- Thinking animation.
+- Happy and friendly expressions.
+- Concerned or apologetic expression where appropriate.
+- Audio-synchronized mouth movement.
+- Eye blinking.
+- Subtle head movements.
+- Smooth transitions.
+
+Use real audio playback timing and amplitude analysis for basic lip movement.
+
+Where phoneme or viseme timing is available, use it for better lip synchronization.
+
+Do not simply animate the mouth randomly.
+
+Do not claim exact phoneme-perfect lip synchronization unless the implementation actually supports it.
+
+==================================================
+14. PERSONALITY AND NATURAL CONVERSATION
+==================================================
+
+NYVORA should sound like a natural, considerate, emotionally aware assistant.
+
+Personality requirements:
+
+- Warm.
+- Polite.
+- Intelligent.
+- Calm.
+- Friendly.
+- Context-aware.
+- Natural conversational rhythm.
+- Light humor when appropriate.
+- Empathetic responses.
+- Respectful language.
+
+It should understand when the user is confused, frustrated, happy, or asking for technical assistance.
+
+Avoid repetitive robotic phrases.
+
+Use conversational context to understand follow-up questions.
+
+Do not constantly ask the user to repeat information already provided.
+
+The AI must remain transparent about being an AI and must not falsely claim actual human consciousness or human feelings.
+
+==================================================
+15. LANGUAGE AND MULTILINGUAL SUPPORT
+==================================================
+
+Support:
+
+- Urdu.
+- Roman Urdu.
+- Hindi.
+- English.
+- Mixed-language conversation.
+- Other languages supported by the configured model.
+
+Detect the user's language naturally.
+
+Prefer responding in the language used by the user.
+
+Maintain the selected female voice across supported languages.
+
+Avoid translating the user's command into an unrelated language before understanding its intent.
+
+==================================================
+16. DEVICE CONTROL
+==================================================
+
+Create a dedicated Android device-control module.
+
+Implement available actions such as:
+
+- Launch Settings.
+- Open About Phone.
+- Open application settings.
+- Open Wi-Fi settings.
+- Open Bluetooth settings.
+- Open display settings.
+- Open sound settings.
+- Open location settings.
+- Adjust volume where supported.
+- Adjust brightness where authorized.
+- Return Home.
+- Navigate Back.
+- Open notifications.
+- Read battery information.
+- Read available storage information.
+- Open accessible system panels.
+
+For settings restricted by Android, use the correct system settings panel and obtain the necessary user authorization.
+
+Never report a setting as changed without verifying its actual state.
+
+==================================================
+17. FILE AND DOWNLOAD MANAGEMENT
+==================================================
+
+Create a reusable file interaction module.
+
+Support:
+
+- Browse files with Storage Access Framework.
+- Search accessible filenames.
+- Open files.
+- Share files.
+- Copy and move files where authorized.
+- Rename files.
+- Organize folders.
+- Download user-provided URLs where supported.
+- Monitor download progress when integrated with an available download engine.
+- Pause and resume supported downloads.
+- Verify file existence after completion.
+
+For downloads into third-party applications, use the app's accessible interface or official integration.
+
+Do not silently install downloaded APKs.
+
+Opening an Android installer must leave the installation decision to the system and the user.
+
+==================================================
+18. MEMORY AND PERSONAL CONTEXT
+==================================================
+
+Build a configurable memory system.
+
+Store:
+
+- User-approved preferences.
+- Conversation history.
+- Favorite applications.
+- Preferred voice.
+- Selected language.
+- Active tasks.
+- User-created routines.
+
+Use Room and DataStore appropriately.
+
+Use Android Keystore-backed encryption for sensitive locally stored data where appropriate.
+
+Provide:
+
+- View memory.
+- Edit memory.
+- Delete individual memories.
+- Clear conversation history.
+- Disable memory.
+- Export user-approved data.
+
+Never silently store sensitive data.
+
+==================================================
+19. INTERNET AND RESEARCH
+==================================================
+
+Implement an AI research module.
+
+Capabilities:
+
+- Search the web using a supported search provider.
+- Retrieve relevant information.
+- Summarize results.
+- Distinguish current information from outdated information.
+- Present sources.
+- Open selected web pages.
+- Extract information from accessible page content.
+
+Use current provider documentation.
+
+If web search integration is not configured, explain the setup needed instead of displaying fake results.
+
+==================================================
+20. API RELIABILITY AND RESOURCE CONTROL
+==================================================
+
+Implement proper API lifecycle management.
+
+Requirements:
+
+- No hardcoded API keys in the APK.
+- Firebase AI Logic and Firebase App Check.
+- One managed Live session rather than creating a new session for every small voice event.
+- Reconnection after recoverable network failures.
+- Exponential backoff with jitter.
+- Retry-After handling when supplied.
+- Strict retry limits.
+- Request deduplication.
+- Quota and usage monitoring.
+- Request cancellation.
+- Context-window management.
+- Conversation summarization.
+- Response caching where appropriate.
+- Graceful handling of 429, 5xx and network errors.
+- Local Android actions must remain available when the AI service is disconnected.
+
+Never create an endless API retry loop.
+
+Never assume the service provides unlimited requests.
+
+Use the currently supported Gemini models and SDK integrations. Check official model lifecycle and shutdown information before selecting any model.
+
+The Gemini Live Firebase integration is subject to preview/stability constraints. Implement a robust text, SpeechRecognizer, and female TTS fallback.
+
+==================================================
+21. SECURITY, PRIVACY AND PERMISSIONS
+==================================================
+
+Build an accurate permission-management screen.
+
+Show real permission states for:
+
+- Microphone.
+- Notifications.
+- Overlay.
+- Accessibility.
+- Screen capture.
+- Files.
+- Contacts when required.
+- Phone permissions when required.
+- Other feature-specific permissions.
+
+Only request a permission when its feature is needed.
+
+Explain why the permission is needed.
+
+Provide a direct system-settings button.
+
+Never display fake granted states.
+
+Screen content and messages may contain private information. Do not automatically upload or store them.
+
+Pause sensitive observation for:
+- Password entry.
+- PINs.
+- Authentication codes.
+- Secure payment screens.
+- Banking or similarly sensitive screens.
+- Secure application content.
+
+Never bypass account security, CAPTCHAs, Android permission dialogs, authentication, or system safety protections.
+
+==================================================
+22. ACTION SAFETY AND USER CONTROL
+==================================================
+
+Create a policy-controlled action executor.
+
+Low-risk actions:
+- Open an application.
+- Search content.
+- Navigate.
+- Scroll.
+- Play or pause media.
+
+These may execute directly when the user's request is clear.
+
+External or consequential actions:
+- Sending messages.
+- Making calls.
+- Publishing public content.
+- Purchases.
+- Payments.
+- Deleting important files.
+- Changing account security settings.
+
+Use an explicit confirmation policy appropriate to the action.
+
+When the recipient, destination, or target is ambiguous, ask before acting.
+
+Provide a visible Stop button and a voice interruption command.
+
+Allow the user to cancel an active task at any time.
+
+==================================================
+23. LIGHT PREMIUM UI — ULTRADOWNLOADER-INSPIRED
+==================================================
+
+Use a clean, professional, white and light-blue design.
+
+IMPORTANT: Do not use the earlier dark neon JARVIS style.
+
+Visual style:
+
+- White backgrounds.
+- Soft blue surfaces.
+- Light blue gradients.
+- Clean rounded cards.
+- Modern material components.
+- Subtle shadows.
+- Spacious layouts.
+- Consistent blue accent color.
+- Clear readable typography.
+- Smooth animations.
+- Premium minimal appearance.
+
+Use the clean, organized feel of a modern professional download manager as design inspiration, without copying another application's branding.
+
+HOME SCREEN:
+
+- NYVORA branding.
+- Large animated female avatar.
+- Personalized greeting.
+- Main microphone control.
+- Live waveform.
+- Current assistant state.
+- Quick action cards.
+- Recent tasks.
+- Floating assistant status.
+- Bottom navigation.
+
+Create these screens:
+
+1. Splash.
+2. Welcome and setup.
+3. Home.
+4. Live Voice.
+5. Chat.
+6. Animated Avatar.
+7. Autonomous Task Progress.
+8. Application Manager.
+9. Screen Observation.
+10. Floating Bubble Settings.
+11. Device Control.
+12. Files and Downloads.
+13. Memory and History.
+14. Voice Settings.
+15. Language Settings.
+16. Permissions.
+17. API and Usage Monitor.
+18. Privacy and Security.
+19. Advanced Settings.
+20. About NYVORA.
+
+Every interactive control must perform its actual intended function.
+
+No dead buttons, fake loading screens, fake online badges, or placeholder success messages.
+
+==================================================
+24. PERFORMANCE AND DEVICE COMPATIBILITY
+==================================================
+
+Optimize for Xiaomi 13 Lite.
+
+Requirements:
+
+- Good memory management.
+- Efficient Compose recomposition.
+- Lifecycle-aware coroutines.
+- Audio resource cleanup.
+- Battery-efficient screen observation.
+- Avoid unnecessary continuous screenshots.
+- Avoid excessive network calls.
+- Avoid repeated service creation.
+- Handle rotation.
+- Handle app process termination.
+- Handle permission revocation.
+- Handle device restart.
+- Handle HyperOS background-management restrictions.
+
+Create an in-app troubleshooting guide for Xiaomi's battery and autostart settings where required.
+
+Do not claim that a service can never be stopped by the Android system.
+
+==================================================
+25. PROJECT ARCHITECTURE
+==================================================
+
+Use maintainable modules and clear package boundaries.
+
+Suggested architecture:
+
+app/
+  core/
+    common/
+    network/
+    security/
+    database/
+    permissions/
+
+  data/
+    ai/
+    repository/
+    memory/
+    preferences/
+
+  domain/
+    agent/
+    planner/
+    actions/
+    verification/
+    models/
+
+  android/
+    accessibility/
+    overlay/
+    projection/
+    foreground/
+    launcher/
+    device/
+
+  voice/
+    live/
+    recognition/
+    tts/
+    audio/
+    lipsync/
+
+  features/
+    onboarding/
+    home/
+    chat/
+    voice/
+    avatar/
+    control/
+    apps/
+    screen/
+    files/
+    memory/
+    settings/
+
+  ui/
+    theme/
+    components/
+    navigation/
+
+Separate UI, AI orchestration, Android interactions, storage, networking, and platform services.
+
+Do not put the entire application inside MainActivity.
+
+==================================================
+26. REQUIRED VERIFICATION AND TESTING
+==================================================
+
+Build actual tests for the following.
+
+A. Natural language:
+
+- "YouTube khol do."
+- "Yaar YouTube chala do."
+- "Open YouTube."
+- Equivalent multilingual phrasing.
+
+All must resolve to the same intended application.
+
+B. Semantic task planning:
+
+Request:
+"Open YouTube, search for Dr Israr Ahmed, and play a suitable video."
+
+Verify:
+- YouTube is opened.
+- The search field is correctly identified.
+- Only "Dr Israr Ahmed" is entered as the search query.
+- Search results are examined.
+- A suitable result is opened.
+- Playback is verified.
+
+C. UI automation:
+
+- Open an installed app.
+- Tap a visible button.
+- Scroll a list.
+- Enter text.
+- Navigate Back.
+- Return Home.
+- Stop an active task.
+
+D. Permission handling:
+
+- Permission granted.
+- Permission denied.
+- Permission revoked while running.
+- Accessibility disconnected.
+- Screen capture stopped by the user.
+- Overlay permission unavailable.
+
+E. Voice:
+
+- Female voice selection.
+- Urdu input.
+- English input.
+- Mixed-language input.
+- Interruption.
+- Connection failure.
+- Audio resource cleanup.
+
+F. Reliability:
+
+- API 429 handling.
+- Network disconnection.
+- Duplicate action prevention.
+- App crash recovery.
+- UI layout changes.
+- Task cancellation.
+
+G. Build:
+
+Run the available Gradle build and tests.
+
+Fix compilation errors.
+
+Fix manifest errors.
+
+Fix missing resources.
+
+Fix dependency errors.
+
+Fix runtime exceptions found during available tests.
+
+Do not declare a feature complete merely because a button or screen exists.
+
+==================================================
+27. IMPLEMENTATION COMPLETION RULES
+==================================================
+
+First inspect the current project environment and the available Google AI Studio Android build capabilities.
+
+Create a project implementation plan.
+
+Then implement the real application, not merely a design prototype.
+
+Work in logical implementation stages, but continue until the complete project has been implemented as far as the environment and platform allow.
+
+Do not replace working modules with placeholders.
+
+Do not create fake API responses.
+
+Do not invent successful test results.
+
+If a feature cannot be implemented in the current SDK or environment, explain the exact missing requirement and implement the strongest supported alternative.
+
+Run the build and report the actual results.
+
+Provide:
+
+1. Full project structure.
+2. Kotlin source files.
+3. Android manifest and service declarations.
+4. Firebase integration instructions.
+5. Required Android permission setup.
+6. Build and test results.
+7. Debug APK when the environment supports exporting it.
+8. A list of verified working features.
+9. A list of incomplete features and exact reasons.
+
+FINAL GOAL:
+
+NYVORA must become a premium, light-themed, female-voiced, context-aware, general-purpose Android AI agent.
+
+It must understand natural language, observe permitted app interfaces, plan multi-step tasks, interact with applications, type, click, scroll, navigate, and verify its work.
+
+Its goal is not simply to answer the user.
+
+Its goal is to understand what the user wants and accomplish as much of that task as Android and the available applications genuinely permit.

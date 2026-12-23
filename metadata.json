@@ -1,0 +1,6 @@
+{
+  "name": "NYVORA",
+  "description": "Autonomous, multilingual, female-voiced personal AI agent for Android with semantic task planning, accessibility UI automation, screen observation, and light-blue Material 3 UI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

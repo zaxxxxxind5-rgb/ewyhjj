@@ -1,0 +1,295 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9._-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUserProfile(d, userId) {
+      return d.uid == userId
+        && d.email is string && d.email.size() <= 200
+        && d.displayName is string && d.displayName.size() <= 120
+        && (!('photoUrl' in d) || (d.photoUrl is string && d.photoUrl.size() <= 500))
+        && (!('createdAt' in d) || (d.createdAt is timestamp && d.createdAt <= request.time))
+        && d.updatedAt is timestamp && d.updatedAt <= request.time;
+    }
+
+    function isValidConversation(d, userId) {
+      return d.ownerId == userId
+        && d.syncId is string && d.syncId.size() >= 1 && d.syncId.size() <= 128
+        && d.sessionId is string && d.sessionId.size() >= 1 && d.sessionId.size() <= 128
+        && d.role in ['user', 'assistant', 'system']
+        && d.content is string && d.content.size() <= 16000
+        && (!('detectedLanguage' in d) || (d.detectedLanguage is string && d.detectedLanguage.size() <= 32))
+        && (!('inputSource' in d) || (d.inputSource is string && d.inputSource.size() <= 40))
+        && d.clientTimestamp is int && d.clientTimestamp >= 0
+        && d.updatedAt is timestamp && d.updatedAt <= request.time;
+    }
+
+    function isValidMemory(d, userId) {
+      return d.ownerId == userId
+        && d.syncId is string && d.syncId.size() >= 1 && d.syncId.size() <= 128
+        && d.category is string && d.category.size() >= 1 && d.category.size() <= 60
+        && d.keyLabel is string && d.keyLabel.size() >= 1 && d.keyLabel.size() <= 160
+        && d.valuePayload is string && d.valuePayload.size() <= 8000
+        && d.isSensitive is bool && d.isSensitive == false
+        && d.userApproved is bool
+        && d.clientUpdatedAt is int && d.clientUpdatedAt >= 0
+        && d.updatedAt is timestamp && d.updatedAt <= request.time;
+    }
+
+    function isValidNote(d, userId) {
+      return d.ownerId == userId
+        && d.syncId is string && d.syncId.size() >= 1 && d.syncId.size() <= 128
+        && d.title is string && d.title.size() <= 240
+        && d.content is string && d.content.size() <= 16000
+        && d.tag is string && d.tag.size() <= 60
+        && d.isPinned is bool
+        && d.clientUpdatedAt is int && d.clientUpdatedAt >= 0
+        && d.updatedAt is timestamp && d.updatedAt <= request.time;
+    }
+
+    function isValidReminder(d, userId) {
+      return d.ownerId == userId
+        && d.syncId is string && d.syncId.size() >= 1 && d.syncId.size() <= 128
+        && d.title is string && d.title.size() <= 240
+        && (!('notes' in d) || (d.notes is string && d.notes.size() <= 4000))
+        && (!('dueAtMs' in d) || d.dueAtMs is int)
+        && d.recurrence in ['NONE', 'DAILY', 'WEEKLY']
+        && d.priority in ['LOW', 'MEDIUM', 'HIGH']
+        && d.isCompleted is bool
+        && d.isCancelled is bool
+        && d.clientUpdatedAt is int && d.clientUpdatedAt >= 0
+        && d.updatedAt is timestamp && d.updatedAt <= request.time;
+    }
+
+    function isValidCustomAgent(d, userId) {
+      return d.ownerId == userId
+        && d.syncId is string && d.syncId.size() >= 1 && d.syncId.size() <= 128
+        && d.name is string && d.name.size() >= 1 && d.name.size() <= 80
+        && d.description is string && d.description.size() <= 400
+        && d.role is string && d.role.size() <= 120
+        && (!('personality' in d) || (d.personality is string && d.personality.size() <= 300))
+        && (!('instructions' in d) || (d.instructions is string && d.instructions.size() <= 4000))
+        && d.toolsCsv is string && d.toolsCsv.size() <= 400
+        && d.preferredProviderId is string && d.preferredProviderId.size() <= 60
+        && d.allowMemoryAccess is bool
+        && d.allowTaskExecution is bool
+        && d.isEnabled is bool
+        && d.clientUpdatedAt is int && d.clientUpdatedAt >= 0
+        && d.updatedAt is timestamp && d.updatedAt <= request.time;
+    }
+
+    function isValidAgentTask(d, userId) {
+      return d.ownerId == userId
+        && d.syncId is string && d.syncId.size() >= 1 && d.syncId.size() <= 128
+        && d.agentId is string && d.agentId.size() >= 1 && d.agentId.size() <= 128
+        && d.agentName is string && d.agentName.size() <= 80
+        && (!('parentPlanId' in d) || (d.parentPlanId is string && d.parentPlanId.size() <= 128))
+        && d.objective is string && d.objective.size() <= 1000
+        && d.status in ['WAITING', 'WORKING', 'PAUSED', 'COMPLETED', 'PARTIAL', 'WAITING_PERMISSION', 'FAILED', 'CANCELLED', 'UNSUPPORTED']
+        && d.progress is number && d.progress >= 0 && d.progress <= 1
+        && (!('verificationSummary' in d) || (d.verificationSummary is string && d.verificationSummary.size() <= 1000))
+        && (!('resultSummary' in d) || (d.resultSummary is string && d.resultSummary.size() <= 8000))
+        && d.clientUpdatedAt is int && d.clientUpdatedAt >= 0
+        && d.updatedAt is timestamp && d.updatedAt <= request.time;
+    }
+
+    function isValidOrchestrationRun(d, userId) {
+      return d.ownerId == userId
+        && d.planId is string && d.planId.size() >= 1 && d.planId.size() <= 128
+        && d.objective is string && d.objective.size() <= 1000
+        && d.complexity is string && d.complexity.size() <= 32
+        && d.overallStatus in ['WAITING', 'PLANNING', 'RUNNING', 'REVIEWING', 'COMPLETED', 'FAILED', 'CANCELLED', 'BLOCKED']
+        && (!('usedDirectPath' in d) || d.usedDirectPath is bool)
+        && (!('verificationSummary' in d) || (d.verificationSummary is string && d.verificationSummary.size() <= 1000))
+        && (!('finalDeliverable' in d) || (d.finalDeliverable is string && d.finalDeliverable.size() <= 12000))
+        && d.clientUpdatedAt is int && d.clientUpdatedAt >= 0
+        && d.updatedAt is timestamp && d.updatedAt <= request.time;
+    }
+
+    function isValidVoiceProfile(d, userId) {
+      return d.ownerId == userId
+        && d.profileId is string && d.profileId.size() >= 1 && d.profileId.size() <= 128
+        && d.name is string && d.name.size() >= 1 && d.name.size() <= 80
+        && d.providerId is string && d.providerId.size() <= 60
+        && d.providerVoiceId is string && d.providerVoiceId.size() <= 120
+        && d.languageHint is string && d.languageHint.size() <= 32
+        && d.sampleDurationMs is int && d.sampleDurationMs >= 0
+        && d.sampleFormat is string && d.sampleFormat.size() <= 20
+        && d.isVerified is bool
+        && d.clientUpdatedAt is int && d.clientUpdatedAt >= 0
+        && d.updatedAt is timestamp && d.updatedAt <= request.time;
+    }
+
+    function isValidSettings(d, userId) {
+      return d.ownerId == userId
+        && d.userName is string && d.userName.size() <= 80
+        && d.selectedVoiceId is string && d.selectedVoiceId.size() <= 80
+        && (!('speechSpeed' in d) || (d.speechSpeed is number && d.speechSpeed >= 0.5 && d.speechSpeed <= 2.0))
+        && (!('voicePitch' in d) || (d.voicePitch is number && d.voicePitch >= 0.5 && d.voicePitch <= 1.5))
+        && (!('ttsVolume' in d) || (d.ttsVolume is number && d.ttsVolume >= 0 && d.ttsVolume <= 1.0))
+        && (!('humorLevel' in d) || (d.humorLevel is number && d.humorLevel >= 0 && d.humorLevel <= 1.0))
+        && (!('emotionIntensity' in d) || (d.emotionIntensity is number && d.emotionIntensity >= 0 && d.emotionIntensity <= 1.0))
+        && (!('directnessLevel' in d) || (d.directnessLevel is number && d.directnessLevel >= 0 && d.directnessLevel <= 1.0))
+        && (!('formalityLevel' in d) || (d.formalityLevel is number && d.formalityLevel >= 0 && d.formalityLevel <= 1.0))
+        && (!('voiceStyle' in d) || d.voiceStyle in ['warm', 'calm', 'cheerful', 'serious'])
+        && (!('communicationStyle' in d) || d.communicationStyle in ['formal', 'balanced', 'casual'])
+        && (!('responseLength' in d) || d.responseLength in ['concise', 'balanced', 'detailed'])
+        && (!('preferredLanguage' in d) || (d.preferredLanguage is string && d.preferredLanguage.size() <= 16))
+        && (!('orchestrationMode' in d) || d.orchestrationMode in ['fast', 'smart', 'deep_research'])
+        && (!('defaultProviderId' in d) || (d.defaultProviderId is string && d.defaultProviderId.size() <= 60))
+        && d.clientUpdatedAt is int && d.clientUpdatedAt >= 0
+        && d.updatedAt is timestamp && d.updatedAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && isValidId(userId)
+        && isValidUserProfile(incoming(), userId);
+      allow update: if isOwner(userId) && isValidId(userId)
+        && incoming().uid == existing().uid
+        && isValidUserProfile(incoming(), userId)
+        && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'displayName', 'photoUrl', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /conversations/{convId} {
+        allow get: if isOwner(userId) && isValidId(convId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(convId)
+          && isValidConversation(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(convId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().syncId == existing().syncId
+          && isValidConversation(incoming(), userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['sessionId', 'role', 'content', 'detectedLanguage', 'inputSource', 'clientTimestamp', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(convId);
+      }
+
+      match /memories/{memId} {
+        allow get: if isOwner(userId) && isValidId(memId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(memId)
+          && isValidMemory(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(memId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().syncId == existing().syncId
+          && isValidMemory(incoming(), userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['category', 'keyLabel', 'valuePayload', 'isSensitive', 'userApproved', 'clientUpdatedAt', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(memId);
+      }
+
+      match /notes/{noteId} {
+        allow get: if isOwner(userId) && isValidId(noteId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(noteId)
+          && isValidNote(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(noteId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().syncId == existing().syncId
+          && isValidNote(incoming(), userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'content', 'tag', 'isPinned', 'clientUpdatedAt', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(noteId);
+      }
+
+      match /reminders/{remId} {
+        allow get: if isOwner(userId) && isValidId(remId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(remId)
+          && isValidReminder(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(remId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().syncId == existing().syncId
+          && isValidReminder(incoming(), userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'notes', 'dueAtMs', 'recurrence', 'priority', 'isCompleted', 'isCancelled', 'clientUpdatedAt', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(remId);
+      }
+
+      match /custom_agents/{agentId} {
+        allow get: if isOwner(userId) && isValidId(agentId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(agentId)
+          && isValidCustomAgent(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(agentId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().syncId == existing().syncId
+          && isValidCustomAgent(incoming(), userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'role', 'personality', 'instructions', 'toolsCsv', 'preferredProviderId', 'allowMemoryAccess', 'allowTaskExecution', 'isEnabled', 'clientUpdatedAt', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(agentId);
+      }
+
+      match /agent_tasks/{taskId} {
+        allow get: if isOwner(userId) && isValidId(taskId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(taskId)
+          && isValidAgentTask(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(taskId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().syncId == existing().syncId
+          && isValidAgentTask(incoming(), userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['agentId', 'agentName', 'parentPlanId', 'objective', 'status', 'progress', 'verificationSummary', 'resultSummary', 'clientUpdatedAt', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(taskId);
+      }
+
+      match /orchestration_runs/{runId} {
+        allow get: if isOwner(userId) && isValidId(runId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(runId)
+          && isValidOrchestrationRun(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(runId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().planId == existing().planId
+          && isValidOrchestrationRun(incoming(), userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['objective', 'complexity', 'overallStatus', 'usedDirectPath', 'verificationSummary', 'finalDeliverable', 'clientUpdatedAt', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(runId);
+      }
+
+      match /voice_profiles/{profileId} {
+        allow get: if isOwner(userId) && isValidId(profileId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(profileId)
+          && isValidVoiceProfile(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(profileId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().profileId == existing().profileId
+          && isValidVoiceProfile(incoming(), userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'providerId', 'providerVoiceId', 'languageHint', 'sampleDurationMs', 'sampleFormat', 'isVerified', 'clientUpdatedAt', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(profileId);
+      }
+
+      match /settings/{settingId} {
+        allow get: if isOwner(userId) && isValidId(settingId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(settingId)
+          && isValidSettings(incoming(), userId);
+        allow update: if isOwner(userId) && isValidId(settingId)
+          && incoming().ownerId == existing().ownerId
+          && isValidSettings(incoming(), userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['userName', 'selectedVoiceId', 'speechSpeed', 'voicePitch', 'ttsVolume', 'voiceStyle', 'communicationStyle', 'humorLevel', 'emotionIntensity', 'directnessLevel', 'formalityLevel', 'responseLength', 'preferredLanguage', 'orchestrationMode', 'defaultProviderId', 'clientUpdatedAt', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(settingId);
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

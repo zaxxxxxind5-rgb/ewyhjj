@@ -1,0 +1,234 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account metadata for ARMAN JARVIS cloud sync.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID." },
+        "email": { "type": "string", "description": "Google account email." },
+        "displayName": { "type": "string", "description": "Google account display name." },
+        "photoUrl": { "type": "string", "description": "Profile photo URL." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "updatedAt"]
+    },
+    "CloudConversation": {
+      "title": "CloudConversation",
+      "description": "Synced conversation message belonging to the user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "syncId": { "type": "string" },
+        "sessionId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "assistant", "system"] },
+        "content": { "type": "string" },
+        "detectedLanguage": { "type": "string" },
+        "inputSource": { "type": "string" },
+        "clientTimestamp": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "syncId", "sessionId", "role", "content", "clientTimestamp", "updatedAt"]
+    },
+    "CloudMemory": {
+      "title": "CloudMemory",
+      "description": "Synced non-sensitive user-approved memory entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "syncId": { "type": "string" },
+        "category": { "type": "string" },
+        "keyLabel": { "type": "string" },
+        "valuePayload": { "type": "string" },
+        "isSensitive": { "type": "boolean" },
+        "userApproved": { "type": "boolean" },
+        "clientUpdatedAt": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "syncId", "category", "keyLabel", "valuePayload", "isSensitive", "userApproved", "clientUpdatedAt", "updatedAt"]
+    },
+    "CloudNote": {
+      "title": "CloudNote",
+      "description": "Synced personal note.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "syncId": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "tag": { "type": "string" },
+        "isPinned": { "type": "boolean" },
+        "clientUpdatedAt": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "syncId", "title", "content", "tag", "isPinned", "clientUpdatedAt", "updatedAt"]
+    },
+    "CloudReminder": {
+      "title": "CloudReminder",
+      "description": "Synced personal reminder.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "syncId": { "type": "string" },
+        "title": { "type": "string" },
+        "notes": { "type": "string" },
+        "dueAtMs": { "type": "integer" },
+        "recurrence": { "type": "string" },
+        "priority": { "type": "string" },
+        "isCompleted": { "type": "boolean" },
+        "isCancelled": { "type": "boolean" },
+        "clientUpdatedAt": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "syncId", "title", "recurrence", "priority", "isCompleted", "isCancelled", "clientUpdatedAt", "updatedAt"]
+    },
+    "CloudCustomAgent": {
+      "title": "CloudCustomAgent",
+      "description": "Synced custom AI agent configuration.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "syncId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "role": { "type": "string" },
+        "personality": { "type": "string" },
+        "instructions": { "type": "string" },
+        "toolsCsv": { "type": "string" },
+        "preferredProviderId": { "type": "string" },
+        "allowMemoryAccess": { "type": "boolean" },
+        "allowTaskExecution": { "type": "boolean" },
+        "isEnabled": { "type": "boolean" },
+        "clientUpdatedAt": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "syncId", "name", "description", "role", "toolsCsv", "preferredProviderId", "allowMemoryAccess", "allowTaskExecution", "isEnabled", "clientUpdatedAt", "updatedAt"]
+    },
+    "CloudAgentTask": {
+      "title": "CloudAgentTask",
+      "description": "Synced agent task history and verification summary.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "syncId": { "type": "string" },
+        "agentId": { "type": "string" },
+        "agentName": { "type": "string" },
+        "parentPlanId": { "type": "string" },
+        "objective": { "type": "string" },
+        "status": { "type": "string" },
+        "progress": { "type": "number" },
+        "verificationSummary": { "type": "string" },
+        "resultSummary": { "type": "string" },
+        "clientUpdatedAt": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "syncId", "agentId", "agentName", "objective", "status", "progress", "clientUpdatedAt", "updatedAt"]
+    },
+    "CloudOrchestrationRun": {
+      "title": "CloudOrchestrationRun",
+      "description": "Synced multi-agent orchestration run summary and deliverable.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "planId": { "type": "string" },
+        "objective": { "type": "string" },
+        "complexity": { "type": "string" },
+        "overallStatus": { "type": "string", "enum": ["WAITING", "PLANNING", "RUNNING", "REVIEWING", "COMPLETED", "FAILED", "CANCELLED", "BLOCKED"] },
+        "usedDirectPath": { "type": "boolean" },
+        "verificationSummary": { "type": "string" },
+        "finalDeliverable": { "type": "string" },
+        "clientUpdatedAt": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "planId", "objective", "complexity", "overallStatus", "clientUpdatedAt", "updatedAt"]
+    },
+    "CloudVoiceProfile": {
+      "title": "CloudVoiceProfile",
+      "description": "Synced custom voice profile metadata only (excludes raw audio samples and provider API keys).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "profileId": { "type": "string" },
+        "name": { "type": "string" },
+        "providerId": { "type": "string" },
+        "providerVoiceId": { "type": "string" },
+        "languageHint": { "type": "string" },
+        "sampleDurationMs": { "type": "integer" },
+        "sampleFormat": { "type": "string" },
+        "isVerified": { "type": "boolean" },
+        "clientUpdatedAt": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "profileId", "name", "providerId", "providerVoiceId", "languageHint", "sampleDurationMs", "sampleFormat", "isVerified", "clientUpdatedAt", "updatedAt"]
+    },
+    "CloudUserSettings": {
+      "title": "CloudUserSettings",
+      "description": "Synced non-secret assistant preferences (excludes API keys and app lock PIN).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "userName": { "type": "string" },
+        "selectedVoiceId": { "type": "string" },
+        "speechSpeed": { "type": "number" },
+        "voicePitch": { "type": "number" },
+        "ttsVolume": { "type": "number" },
+        "voiceStyle": { "type": "string" },
+        "communicationStyle": { "type": "string" },
+        "humorLevel": { "type": "number" },
+        "emotionIntensity": { "type": "number" },
+        "directnessLevel": { "type": "number" },
+        "formalityLevel": { "type": "number" },
+        "responseLength": { "type": "string" },
+        "preferredLanguage": { "type": "string" },
+        "orchestrationMode": { "type": "string" },
+        "defaultProviderId": { "type": "string" },
+        "clientUpdatedAt": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "userName", "selectedVoiceId", "clientUpdatedAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account document keyed by Auth UID."
+    },
+    "/users/{userId}/conversations/{convId}": {
+      "schema": { "$ref": "#/entities/CloudConversation" },
+      "description": "User-scoped conversation history."
+    },
+    "/users/{userId}/memories/{memId}": {
+      "schema": { "$ref": "#/entities/CloudMemory" },
+      "description": "User-scoped non-sensitive memory records."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/CloudNote" },
+      "description": "User-scoped personal notes."
+    },
+    "/users/{userId}/reminders/{remId}": {
+      "schema": { "$ref": "#/entities/CloudReminder" },
+      "description": "User-scoped personal reminders."
+    },
+    "/users/{userId}/custom_agents/{agentId}": {
+      "schema": { "$ref": "#/entities/CloudCustomAgent" },
+      "description": "User-scoped custom agent definitions."
+    },
+    "/users/{userId}/agent_tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/CloudAgentTask" },
+      "description": "User-scoped agent task records."
+    },
+    "/users/{userId}/orchestration_runs/{runId}": {
+      "schema": { "$ref": "#/entities/CloudOrchestrationRun" },
+      "description": "User-scoped multi-agent orchestration run summaries."
+    },
+    "/users/{userId}/voice_profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/CloudVoiceProfile" },
+      "description": "User-scoped custom voice profile metadata (no raw audio or keys)."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/CloudUserSettings" },
+      "description": "User-scoped non-secret assistant preferences."
+    }
+  }
+}

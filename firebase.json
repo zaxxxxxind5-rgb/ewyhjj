@@ -1,0 +1,6 @@
+{
+  "firestore": {
+    "database": "ai-studio-android-nyvora-4ea613b9-bf75-498e-97a7-5cb358f1b749",
+    "rules": "firestore.rules"
+  }
+}
